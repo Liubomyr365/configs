@@ -5,7 +5,7 @@
   "window_decorations": "client",
   "cli_default_open_behavior": "existing_window",
   "icon_theme": "Zed (Default)",
-  "theme": "Kanagawa Dragon - No Italics",
+  "theme": "Gentle Dark",
   "restore_on_startup": "last_session",
   "restore_on_file_reopen": true,
   "close_on_file_delete": true,
@@ -20,8 +20,8 @@
   // ==========================================
   // 2. ІНТЕРФЕЙС ТА ВІЗУАЛ (GUI)
   // ==========================================
-  "ui_font_family": ".SystemUIFont",
-  "ui_font_size": 11,
+  "ui_font_family": "Lilex",
+  "ui_font_size": 17,
   "ui_font_weight": 400,
   "bottom_dock_layout": "contained",
   "resize_all_panels_in_dock": ["left", "right", "bottom"],
@@ -78,10 +78,11 @@
   // 4. БІЧНІ ТА СЛУЖБОВІ ПАНЕЛІ (Panels & Bars)
   // ==========================================
   "project_panel": {
+    "folder_indicator": "icon",
     "dock": "right",
     "entry_spacing": "standard",
     "git_status": false,
-    "default_width": 160,
+    "default_width": 215,
     "auto_reveal_entries": false,
     "auto_fold_dirs": false,
     "auto_open": { "on_create": true },
@@ -95,7 +96,6 @@
     "button": true,
     "diagnostic_badges": false,
     "file_icons": true,
-    "folder_icons": true,
     "git_status_indicator": false,
     "hide_gitignore": false,
     "hide_hidden": false,
@@ -106,6 +106,7 @@
   },
   "debugger": { "button": true },
   "outline_panel": {
+    "folder_indicator": "icon",
     "button": true,
     "auto_fold_dirs": true,
     "auto_reveal_entries": true,
@@ -113,7 +114,6 @@
     "dock": "right",
     "expand_outlines_with_depth": 0,
     "file_icons": false,
-    "folder_icons": true,
     "git_status": false,
     "indent_guides": { "show": "never" },
     "indent_size": 7,
@@ -140,8 +140,8 @@
   // ==========================================
   // 5. РЕДАКТОР КОДУ: ШРИФТИ ТА ВІЗУАЛ (Editor Look)
   // ==========================================
-  "buffer_font_family": ".ZedMono",
-  "buffer_font_size": 10,
+  "buffer_font_family": "Lilex",
+  "buffer_font_size": 15,
   "buffer_font_weight": 400,
   "buffer_line_height": "standard",
   "buffer_font_features": {
@@ -232,7 +232,7 @@
     "dock": "bottom",
     "working_directory": "current_project_directory",
     "flexible": true,
-    "font_size": 10,
+    "font_size": 15,
     "font_weight": 400,
     "line_height": "standard",
     "minimum_contrast": 0,
@@ -262,7 +262,7 @@
     "gutter_debounce": 0,
     "hunk_style": "staged_hollow",
     "inline_blame": {
-      "enabled": true,
+      "enabled": false,
       "show_commit_summary": true,
     },
     "blame": { "show_avatar": true },
@@ -315,7 +315,6 @@
     "anthropic_retention": false,
     "metrics": false,
   },
-
   // ==========================================
   // 13. ПОРОЖНІ/РЕЗЕРВНІ ОБ'ЄКТИ
   // ==========================================
@@ -337,6 +336,7 @@
   "enable_language_server": true,
   "languages": {
     "Python": {
+      "enable_language_server": true,
       "indent_guides": {
         "enabled": true,
         "active_line_width": 1,
@@ -393,33 +393,165 @@
       "tasks": {},
       "semantic_tokens": "combined",
       "formatter": { "language_server": { "name": "ruff" } },
-      "language_servers": ["basedpyright", "ruff"],
+      "language_servers": ["ruff", "basedpyright"],
+    },
+
+    "Rust": {
+      "enable_language_server": true,
+      "indent_guides": {
+        "enabled": true,
+        "active_line_width": 1,
+        "background_coloring": "disabled",
+        "coloring": "fixed",
+        "line_width": 1,
+      },
+      "allow_rewrap": "in_comments",
+      "always_treat_brackets_as_autoclosed": true,
+      "auto_indent": "syntax_aware",
+      "auto_indent_on_paste": false,
+      "colorize_brackets": false,
+      "completions": {
+        "lsp": true,
+      },
+      "document_folding_ranges": "on",
+      "document_symbols": "on",
+      "debuggers": ["CodeLLDB"],
+      "edit_predictions_disabled_in": [],
+      "show_edit_predictions": false,
+      "ensure_final_newline_on_save": true,
+      "extend_comment_on_newline": false,
+      "extend_list_on_newline": false,
+      "indent_list_on_tab": false,
+      "format_on_save": "on",
+      "hard_tabs": false,
+      "linked_edits": false,
+      "line_ending": "prefer_lf",
+      "preferred_line_length": 100,
+      "remove_trailing_whitespace_on_save": true,
+      "show_completion_documentation": true,
+      "show_completions_on_input": true,
+      "show_whitespaces": null,
+      "soft_wrap": null,
+      "tab_size": 4,
+      "use_auto_surround": true,
+      "use_autoclose": true,
+      "use_on_type_format": false,
+      "whitespace_map": {
+        "space": null,
+        "tab": null,
+      },
+      "word_diff_enabled": true,
+      "show_wrap_guides": true,
+      "wrap_guides": [100],
+      "inlay_hints": {
+        "edit_debounce_ms": 700,
+        "enabled": false,
+        "scroll_debounce_ms": 50,
+        "show_background": false,
+        "show_other_hints": true,
+        "show_parameter_hints": true,
+        "show_type_hints": true,
+        "show_value_hints": true,
+        "toggle_on_modifiers_press": {
+          "alt": true,
+        },
+      },
+      "tasks": {},
+      "semantic_tokens": "combined",
+      "formatter": {
+        "language_server": {
+          "name": "rust-analyzer",
+        },
+      },
+      "language_servers": ["rust-analyzer"],
+    },
+
+    "CSharp": {
+      "enable_language_server": true,
+
+      "indent_guides": {
+        "enabled": true,
+        "active_line_width": 1,
+        "background_coloring": "disabled",
+        "coloring": "fixed",
+        "line_width": 1,
+      },
+
+      "allow_rewrap": "in_comments",
+      "always_treat_brackets_as_autoclosed": true,
+      "auto_indent": "syntax_aware",
+      "auto_indent_on_paste": false,
+
+      "colorize_brackets": false,
+      "completions": {
+        "lsp": true,
+      },
+
+      "document_folding_ranges": "on",
+      "document_symbols": "on",
+
+      "ensure_final_newline_on_save": true,
+      "extend_comment_on_newline": false,
+      "extend_list_on_newline": false,
+
+      "format_on_save": "on",
+
+      "use_on_type_format": false,
+
+      "hard_tabs": false,
+      "tab_size": 4,
+
+      "line_ending": "prefer_lf",
+      "preferred_line_length": 100,
+
+      "remove_trailing_whitespace_on_save": true,
+      "show_completion_documentation": true,
+      "show_completions_on_input": true,
+
+      "soft_wrap": "none",
+      "show_wrap_guides": true,
+      "wrap_guides": [100],
+
+      "use_auto_surround": true,
+      "use_autoclose": true,
+
+      "word_diff_enabled": true,
+
+      "inlay_hints": {
+        "enabled": true,
+        "show_background": false,
+        "show_parameter_hints": true,
+        "show_type_hints": true,
+        "show_value_hints": true,
+        "show_other_hints": true,
+        "toggle_on_modifiers_press": {
+          "alt": true,
+        },
+      },
+      "formatter": "language_server", //"language_server",
+      "language_servers": ["roslyn"],
     },
   },
   "lsp": {
     "basedpyright": {
       "settings": {
-        // Налаштування самого Python
         "python": {
           "pythonPath": ".venv/bin/python",
         },
-        // Налаштування аналізу (окремий блок, не всередині python!)
-        "basedpyright.analysis": {
-          "diagnosticMode": "openFilesOnly",
-          "exclude": [".venv", "**/__pycache__", "build", "dist", "venv"],
-          "autoImportCompletions": false,
-          "includeExternalModules": true,
-          "typeCheckingMode": "basic",
-
-          // Вимикаємо те, що за нас тепер робить Ruff
-          "reportUnusedVariable": false,
-          "reportUnusedImport": false,
-
-          // Налаштування підказок ( Alt у Zed)
-          "inlayHints": {
-            "callArgumentNames": true,
-            "functionReturnTypes": true,
-            "variableTypes": false,
+        "basedpyright": {
+          "analysis": {
+            "typeCheckingMode": "basic",
+            "diagnosticMode": "openFilesOnly",
+            "exclude": [".venv", "**/__pycache__", "build", "dist", "venv"],
+            "autoImportCompletions": false,
+            "includeExternalModules": true,
+            "reportUnusedVariable": false,
+            "reportUnusedImport": false,
+            "inlayHints": {
+              "callArgumentNames": true,
+              "functionReturnTypes": true,
+              "variableTypes": false,
+            },
           },
         },
       },
@@ -446,6 +578,49 @@
             "skipMagicTrailingComma": false,
             "lineEnding": "auto",
           },
+        },
+      },
+    },
+
+    "roslyn": {
+      "binary": {
+        "path": "/home/liubomyr/.local/share/zed/extensions/work/csharp/roslyn-5.13.0-1.26514.10/tools/net10.0/linux-x64/Microsoft.CodeAnalysis.LanguageServer",
+        "arguments": ["--stdio", "--autoLoadProjects"],
+      },
+
+      "settings": {
+        // Аналіз коду
+        "csharp|background_analysis": {
+          "dotnet_analyzer_diagnostics_scope": "openFiles",
+          "dotnet_compiler_diagnostics_scope": "openFiles",
+        },
+
+        // Code Lens
+        "csharp|code_lens": {
+          "dotnet_enable_references_code_lens": false,
+          "dotnet_enable_tests_code_lens": false,
+        },
+
+        // Автоматична вставка конструкцій
+        "csharp|auto_insert": {
+          "dotnet_enable_auto_insert": true,
+        },
+
+        // Робота з проєктами
+        "csharp|projects": {
+          "dotnet_enable_automatic_restore": false,
+          "dotnet_enable_file_based_programs": true,
+          "dotnet_enable_file_based_programs_when_ambiguous": true,
+        },
+
+        // Форматування
+        "csharp|formatting": {
+          "dotnet_organize_imports_on_format": true,
+        },
+
+        // Пошук символів
+        "csharp|symbol_search": {
+          "dotnet_search_reference_assemblies": true,
         },
       },
     },
